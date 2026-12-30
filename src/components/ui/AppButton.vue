@@ -13,7 +13,7 @@ const styles = {
 <template>
   <button
     :type="type"
-    class="rounded-xl border-2 px-6 py-3 font-bold disabled:opacity-60"
+    class="rounded-full border-2 min-h-12 px-4 py-3.5 font-semibold disabled:opacity-60 leading-none"
     :class="styles[variant]"
   >
     <slot />

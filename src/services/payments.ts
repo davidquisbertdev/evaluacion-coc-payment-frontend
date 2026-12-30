@@ -57,3 +57,10 @@ export async function payInvoice(invoiceId: number, idempotencyKey: string) {
   )
   return data
 }
+
+export async function getTransaction(reference: string) {
+  const { data } = await api.get<Transaction>(
+    `/transactions/reference/${encodeURIComponent(reference)}`,
+  )
+  return data
+}
