@@ -42,3 +42,19 @@ export interface Package {
   validityDays: number
   status: Status
 }
+
+export interface Service {
+  id: number
+  name: string
+  type: OperationType
+  status: Status
+}
+
+export interface Invoice {
+  id: number
+  code: string
+  period: string
+  amount: string
+  service: { id: number; name: string }
+  customer: { name: string | null }
+}

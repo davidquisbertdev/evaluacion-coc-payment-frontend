@@ -17,3 +17,9 @@ export function formatDate(value: string): string {
 export function formatDays(days: number): string {
   return days === 1 ? '1 día' : `${days} días`
 }
+
+export function formatPeriod(period: string): string {
+  const date = new Date(`${period}-01T12:00:00`)
+  const text = date.toLocaleDateString('es-BO', { month: 'long', year: 'numeric' })
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
