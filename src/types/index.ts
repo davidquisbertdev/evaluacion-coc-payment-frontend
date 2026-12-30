@@ -75,3 +75,11 @@ export interface Page<T> {
   page: number
   limit: number
 }
+
+export interface Customer {
+  id: number
+  name: string | null
+  documentNumber: string | null
+  phone: string | null
+  _count: { transactions: number }
+}
