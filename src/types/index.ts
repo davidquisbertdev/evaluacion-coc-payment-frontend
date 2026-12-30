@@ -41,11 +41,13 @@ export interface Package {
   price: string
   validityDays: number
   status: Status
+  operator: { id: number; name: string }
 }
 
 export interface Service {
   id: number
   name: string
+  description: string | null
   type: OperationType
   status: Status
 }
