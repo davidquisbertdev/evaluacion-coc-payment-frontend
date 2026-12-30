@@ -9,7 +9,7 @@ import AppInput from '@/components/ui/AppInput.vue'
 import OptionButton from '@/components/ui/OptionButton.vue'
 import { usePayment } from '@/composables/usePayment'
 import { getErrorMessage } from '@/services/api'
-import { createRecharge, getActiveOperators } from '@/services/payments'
+import { purchaseRecharge, getActiveOperators } from '@/services/payments'
 import type { Operator } from '@/types'
 
 const MIN_AMOUNT = 1
@@ -64,7 +64,7 @@ function submit() {
 
 function pay() {
   const input = { operatorId: operatorId.value!, phone: phone.value, amount: cleanAmount.value }
-  return confirm((key) => createRecharge(input, key))
+  return confirm((key) => purchaseRecharge(input, key))
 }
 
 function restart() {
@@ -129,7 +129,6 @@ function restart() {
       <AppButton type="submit" class="w-full">Revisar operación</AppButton>
     </form>
 
-    <!-- Pasos 2 y 3: confirmación y resultado -->
     <PaymentSteps
       v-else
       :transaction="result"

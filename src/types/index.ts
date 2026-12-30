@@ -9,6 +9,12 @@ export interface Operator {
   status: Status
 }
 
+export interface RechargeRequest {
+  operatorId: number
+  phone: string
+  amount: string
+}
+
 export interface Transaction {
   id: number
   reference: string
@@ -21,4 +27,18 @@ export interface Transaction {
   operator: { id: number; name: string } | null
   package: { id: number; name: string; validityDays: number } | null
   invoice: { id: number; code: string; period: string } | null
+}
+
+export interface PackagePurchaseRequest {
+  packageId: number
+  phone: string
+}
+
+export interface Package {
+  id: number
+  operatorId: number
+  name: string
+  price: string
+  validityDays: number
+  status: Status
 }
