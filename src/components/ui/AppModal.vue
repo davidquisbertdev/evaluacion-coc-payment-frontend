@@ -20,10 +20,10 @@ onMounted(() => dialog.value?.showModal())
       <h2 class="text-2xl font-bold">{{ title }}</h2>
       <button
         type="button"
-        class="rounded-lg px-3 py-2 font-semibold text-brand hover:bg-brand-soft"
+        class="rounded-full px-3 py-2 font-bold text-black hover:bg-brand-soft leading-none"
         @click="dialog?.close()"
       >
-        Cerrar
+        X
       </button>
     </div>
     <slot />

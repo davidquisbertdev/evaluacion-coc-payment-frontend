@@ -11,7 +11,10 @@ const colors: Record<TransactionStatus, string> = {
 </script>
 
 <template>
-  <span class="rounded-md px-2.5 py-1 text-sm font-bold" :class="colors[status]">
+  <span
+    class="rounded-full px-2.5 py-1 text-xs font-semibold leading-none uppercase"
+    :class="colors[status]"
+  >
     {{ status }}
   </span>
 </template>

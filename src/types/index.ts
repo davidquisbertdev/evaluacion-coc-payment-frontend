@@ -58,3 +58,18 @@ export interface Invoice {
   service: { id: number; name: string }
   customer: { name: string | null }
 }
+
+// ADMIN
+
+export interface DashboardItem {
+  status: TransactionStatus
+  count: number
+  amount: string
+}
+
+export interface Page<T> {
+  data: T[]
+  total: number
+  page: number
+  limit: number
+}
