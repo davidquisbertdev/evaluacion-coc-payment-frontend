@@ -1,22 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import PortalLayout from '@/layouts/PortalLayout.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: HomeView,
+      component: PortalLayout,
+      children: [
+        { path: '', component: () => import('@/views/portal/RechargeView.vue') },
+        { path: 'paquetes', component: () => import('@/views/portal/PackagesView.vue') },
+        { path: 'facturas', component: () => import('@/views/portal/InvoicesView.vue') },
+        { path: 'consulta', component: () => import('@/views/portal/TransactionView.vue') },
+      ],
     },
-    {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
-    },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
 
